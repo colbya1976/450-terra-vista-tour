@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>450 Terra Vista Cir, Montgomery TX · For Lease</title>
+<meta name="description" content="Click-through photo tour of 450 Terra Vista Cir, Montgomery TX. Tap a room on the floor plan.">
+<meta property="og:title" content="450 Terra Vista Cir, Montgomery TX · For Lease">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://colbya1976.github.io/450-terra-vista-tour/img/exterior-1.jpg">
+<meta property="og:description" content="Click-through tour: tap a room on the floor plan to see it.">
+<meta name="theme-color" content="#14202e">
+<style>
+:root{--ink:#14202e;--bg:#f4f6f9;--card:#fff;--accent:#1f6fb2;--muted:#5a6b82;--line:#d9e0e8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+header{background:var(--ink);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+header h1{font-size:17px;line-height:1.25;margin:0;font-weight:700}
+header p{margin:3px 0 0;font-size:13px;opacity:.75}
+main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.hint{font-size:14px;color:var(--muted);margin:0 0 10px}
+.plan{position:relative;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;width:100%;max-width:520px}
+.plan img{display:block;width:100%;height:auto}
+.hs{position:absolute;border:2px solid rgba(31,111,178,.55);background:rgba(31,111,178,.13);border-radius:6px;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font:inherit}
+.hs:hover,.hs:focus-visible{background:rgba(31,111,178,.3);border-color:var(--accent);outline:none}
+.hs .n{min-width:26px;height:26px;border-radius:13px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(255,255,255,.85);padding:0 7px;white-space:nowrap}
+.hs.lbl{background:rgba(31,111,178,.08);border-style:dashed}
+.hs.lbl .n{font-size:12px}
+.hs.lbl .n b{margin-right:5px}
+.pulse .n{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 0 3px rgba(31,111,178,.0)}50%{box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 0 9px rgba(31,111,178,.25)}}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);padding:13px 18px;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;min-height:48px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:active{transform:scale(.98)}
+.list{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.list button{width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:15px;color:var(--ink);cursor:pointer;min-height:48px}
+.list .num{flex:none;width:26px;height:26px;border-radius:13px;background:var(--accent);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.list small{display:block;color:var(--muted);font-size:12px}
+footer{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
+/* viewer */
+#viewer{position:fixed;inset:0;background:#05080c;color:#fff;z-index:10;display:none;flex-direction:column;touch-action:pan-y}
+#viewer.open{display:flex}
+.vbar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:linear-gradient(#000a,#0000);position:absolute;top:0;left:0;right:0;z-index:5}
+.vbar .t{flex:1;min-width:0}
+.vbar .t b{display:block;font-size:17px;line-height:1.2}
+.vbar .t span{font-size:13px;opacity:.8}
+.mini{position:relative;width:64px;flex:none;border:1px solid #fff6;border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;padding:0}
+.mini img{display:block;width:100%;height:auto}
+.mini i{position:absolute;border:2px solid #e0342b;background:rgba(224,52,43,.3);border-radius:2px}
+.stage{position:relative;flex:1;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;overflow:hidden}
+.slide.on{opacity:1}
+.slide .bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(26px) brightness(.55)}
+.slide .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:var(--ox,50%) var(--oy,50%);animation:kb 14s ease-out forwards}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(var(--tx,0),var(--ty,0))}}
+@media (prefers-reduced-motion:reduce){.slide .fg{animation:none}}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:12px;background:#0008;color:#fff;font-size:28px;cursor:pointer;z-index:4}
+.arrow.l{left:8px}.arrow.r{right:8px}
+.arrow[hidden]{display:none}
+.vfoot{position:absolute;bottom:0;left:0;right:0;z-index:5;padding:30px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000c)}
+.cap{font-size:14px;opacity:.9;text-align:center;margin-bottom:8px;min-height:18px}
+.dots{display:flex;justify-content:center;gap:7px;margin-bottom:10px}
+.dots i{width:8px;height:8px;border-radius:4px;background:#fff5}
+.dots i.on{background:#fff;width:20px}
+.vbtns{display:flex;gap:8px}
+.vbtns .btn{flex:1;padding:12px 6px;font-size:15px;background:#ffffff1f;border-color:#ffffff40;color:#fff;backdrop-filter:blur(6px)}
+.vbtns .btn.primary{background:var(--accent);border-color:var(--accent)}
+.vbtns .btn.sm{flex:0 0 auto;min-width:56px}
+</style>
+</head>
+<body>
+<header>
+  <h1>450 Terra Vista Cir, Montgomery TX · For Lease</h1>
+  <p>Tap a room on the floor plan to look around</p>
+</header>
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab1" aria-selected="true">Floor 1</button>
+    <button class="tab" role="tab" id="tab2" aria-selected="false">Floor 2</button>
+  </div>
+  <div class="plan" id="plan"></div>
+  <div class="actions">
+    <button class="btn primary" id="start">Start tour at the front door</button>
+    <button class="btn" id="playAll">▶ Play walkthrough</button>
+  </div>
+  <p class="hint">Rooms are numbered in walking order. Swipe or use the arrows inside a room.</p>
+  <ul class="list" id="list"></ul>
+  <footer>Floor plan and measurements are approximate. Photos show the home as listed.</footer>
+</main>
+
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Room photos">
+  <div class="vbar">
+    <div class="t"><b id="vname"></b><span id="vcount"></span></div>
+    <button class="mini" id="mini" aria-label="Back to floor plan"><img id="miniImg" alt=""><i id="miniHl"></i></button>
+  </div>
+  <div class="stage" id="stage">
+    <button class="arrow l" id="prev" aria-label="Previous photo">‹</button>
+    <button class="arrow r" id="next" aria-label="Next photo">›</button>
+  </div>
+  <div class="vfoot">
+    <div class="cap" id="cap"></div>
+    <div class="dots" id="dots"></div>
+    <div class="vbtns">
+      <button class="btn" id="back">Floor plan</button>
+      <button class="btn sm" id="play" aria-label="Play or pause walkthrough">▶</button>
+      <button class="btn primary" id="nextRoom">Next room →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ROOMS = [{"id": "exterior", "name": "Exterior", "floor": 1, "photos": ["img/exterior-1.jpg", "img/exterior-2.jpg", "img/exterior-3.jpg", "img/exterior-4.jpg"], "caps": ["Front of the house", "Front, from the driveway", "Corner view with the front entry", "Front door"], "pin": [69.79, 89.7], "rect": [43.67, 67.75, 52.24, 29.52]}, {"id": "entry", "name": "Entry", "floor": 1, "photos": ["img/entry-1.jpg"], "caps": ["Entry hall"], "pin": [37.86, 78.8], "rect": [32.32, 69.72, 11.08, 18.47]}, {"id": "dining", "name": "Dining / flex room", "floor": 1, "photos": ["img/dining-1.jpg", "img/dining-2.jpg"], "caps": ["Flex room with French doors", "Flex room, tall front windows"], "pin": [18.07, 78.8], "rect": [4.62, 69.72, 26.91, 18.47]}, {"id": "living", "name": "Living room & breakfast nook", "floor": 1, "photos": ["img/living-1.jpg", "img/living-2.jpg", "img/living-3.jpg", "img/living-4.jpg"], "caps": ["Breakfast nook and living room", "Living room toward the kitchen", "Living room windows", "Stairs and breakfast bar"], "pin": [31.0, 32.93], "rect": [4.62, 13.25, 52.77, 41.64]}, {"id": "kitchen", "name": "Kitchen", "floor": 1, "photos": ["img/kitchen-1.jpg", "img/kitchen-2.jpg", "img/kitchen-3.jpg"], "caps": ["Kitchen with island", "Sink and granite counters", "Kitchen toward the entry"], "pin": [24.41, 62.45], "rect": [4.62, 54.88, 39.58, 14.84]}, {"id": "primary-bed", "name": "Primary bedroom", "floor": 1, "photos": ["img/primary-bed-1.jpg", "img/primary-bed-2.jpg"], "caps": ["Primary bedroom with bay window", "Primary bedroom doors"], "pin": [76.65, 18.55], "rect": [57.92, 7.19, 37.47, 22.71]}, {"id": "primary-bath", "name": "Primary bath", "floor": 1, "photos": ["img/primary-bath-1.jpg", "img/primary-bath-2.jpg", "img/primary-bath-3.jpg"], "caps": ["Double vanity and soaking tub", "Separate shower", "Soaking tub"], "pin": [76.91, 38.53], "rect": [58.71, 29.9, 36.41, 15.14]}, {"id": "closet", "name": "Primary walk-in closet", "floor": 1, "photos": ["img/closet-1.jpg"], "caps": ["Walk-in closet"], "pin": [81.93, 51.4], "rect": [68.73, 46.1, 26.39, 10.6]}, {"id": "laundry", "name": "Laundry", "floor": 1, "photos": ["img/laundry-1.jpg"], "caps": ["Laundry room"], "pin": [74.54, 62.6], "rect": [63.98, 57.61, 21.11, 9.84]}, {"id": "half-bath", "name": "Half bath", "floor": 1, "photos": ["img/half-bath-1.jpg"], "caps": ["Half bath"], "pin": [57.65, 61.85], "rect": [47.63, 57.15, 20.58, 9.39]}, {"id": "game", "name": "Upstairs game room", "floor": 2, "photos": ["img/game-1.jpg", "img/game-2.jpg"], "caps": ["Game room with projector screen", "Game room, looking across"], "pin": [23.06, 27.63], "rect": [3.87, 3.1, 38.75, 48.15]}, {"id": "bed2", "name": "Bedroom 2", "floor": 2, "photos": ["img/bed2-1.jpg", "img/bed2-2.jpg"], "caps": ["Bedroom 2", "Bedroom 2, door side"], "pin": [82.66, 18.55], "rect": [68.82, 3.41, 27.68, 29.52]}, {"id": "bed3", "name": "Bedroom 3", "floor": 2, "photos": ["img/bed3-1.jpg", "img/bed3-2.jpg"], "caps": ["Bedroom 3", "Bedroom 3, door side"], "pin": [82.29, 55.19], "rect": [68.45, 42.01, 27.68, 26.95]}, {"id": "bed4", "name": "Bedroom 4", "floor": 2, "photos": ["img/bed4-1.jpg", "img/bed4-2.jpg"], "caps": ["Bedroom 4", "Bedroom 4, other wall"], "pin": [78.23, 82.44], "rect": [59.78, 69.27, 36.9, 28.01]}, {"id": "bath-up", "name": "Upstairs bath", "floor": 2, "photos": ["img/bath-up-1.jpg", "img/bath-up-2.jpg"], "caps": ["Upstairs bath vanity", "Tub and shower"], "pin": [51.48, 57.61], "rect": [44.65, 48.07, 13.84, 18.93]}, {"id": "yard", "name": "Patio & yard", "floor": 1, "photos": ["img/yard-1.jpg", "img/yard-2.jpg", "img/yard-3.jpg", "img/yard-4.jpg"], "caps": ["Covered back patio", "Backyard", "Back of the house", "Whole-home generator"], "pin": [31.0, 6.13]}];
+const ASPECT = {1:0.5738077214231643, 2:0.8205904617713853};
+const $ = id => document.getElementById(id);
+let floor = 1, ri = 0, pi = 0, playing = false, timer = null, dir = 1;
+
+/* ---------- floor plan ---------- */
+function renderPlan(){
+  $('tab1').setAttribute('aria-selected', floor===1);
+  $('tab2').setAttribute('aria-selected', floor===2);
+  const plan = $('plan');
+  plan.innerHTML = '<img src="img/plan/floor'+floor+'.jpg" alt="Floor '+floor+' plan" width="100" height="'+(100/ASPECT[floor])+'">';
+  ROOMS.forEach((r,i)=>{
+    if(r.floor!==floor) return;
+    const b = document.createElement('button');
+    b.className = 'hs pulse';
+    let rect = r.rect;
+    if(!rect){ rect = [r.pin[0]-11, r.pin[1]-2.2, 22, 4.4]; b.classList.add('lbl'); }
+    b.style.left=rect[0]+'%';b.style.top=rect[1]+'%';b.style.width=rect[2]+'%';b.style.height=rect[3]+'%';
+    b.setAttribute('aria-label', (i+1)+'. '+r.name);
+    b.innerHTML = '<span class="n">'+(r.rect?(i+1):'<b>'+(i+1)+'</b>'+r.name)+'</span>';
+    b.onclick = ()=>openRoom(i,0);
+    plan.appendChild(b);
+  });
+}
+function renderList(){
+  const ul = $('list');
+  ROOMS.forEach((r,i)=>{
+    const li = document.createElement('li');
+    li.innerHTML = '<button><span class="num">'+(i+1)+'</span><span>'+r.name+'<small>Floor '+r.floor+' · '+r.photos.length+' photo'+(r.photos.length>1?'s':'')+'</small></span></button>';
+    li.firstChild.onclick = ()=>openRoom(i,0);
+    ul.appendChild(li);
+  });
+}
+function setFloor(f){ floor=f; renderPlan(); }
+$('tab1').onclick=()=>setFloor(1);
+$('tab2').onclick=()=>setFloor(2);
+
+/* ---------- viewer ---------- */
+const stage = $('stage');
+function preload(r,p){ const room=ROOMS[r]; if(!room) return; const u=room.photos[p]; if(u){ const im=new Image(); im.src=u; } }
+function nextPos(){ // returns [r,p] after current, or null
+  const room=ROOMS[ri];
+  if(pi<room.photos.length-1) return [ri,pi+1];
+  if(ri<ROOMS.length-1) return [ri+1,0];
+  return null;
+}
+function prevPos(){
+  if(pi>0) return [ri,pi-1];
+  if(ri>0) return [ri-1,ROOMS[ri-1].photos.length-1];
+  return null;
+}
+function show(r,p,instant){
+  ri=r; pi=p; const room=ROOMS[r];
+  $('vname').textContent = (r+1)+'. '+room.name;
+  $('vcount').textContent = 'Photo '+(p+1)+' of '+room.photos.length;
+  $('cap').textContent = room.caps[p]||'';
+  const dots=$('dots'); dots.innerHTML='';
+  if(room.photos.length>1) room.photos.forEach((_,i)=>{const d=document.createElement('i'); if(i===p)d.className='on'; dots.appendChild(d);});
+  // slide
+  const old = stage.querySelectorAll('.slide');
+  const s = document.createElement('div'); s.className='slide';
+  const v = (r*7+p*3)%4;
+  const ox=['30%','70%','50%','50%'][v], oy=['50%','50%','35%','65%'][v];
+  const tx=['-1.5%','1.5%','0%','0%'][v], ty=['0%','0%','-1%','1%'][v];
+  s.style.setProperty('--ox',ox);s.style.setProperty('--oy',oy);s.style.setProperty('--tx',tx);s.style.setProperty('--ty',ty);
+  const src=room.photos[p];
+  s.innerHTML='<img class="bg" alt="" src="'+src+'"><img class="fg" alt="'+(room.caps[p]||room.name)+'" src="'+src+'">';
+  stage.appendChild(s);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('on')));
+  old.forEach(o=>{o.classList.remove('on'); setTimeout(()=>o.remove(),700);});
+  // arrows
+  $('prev').hidden = !prevPos(); $('next').hidden = !nextPos();
+  const lastRoom = r===ROOMS.length-1;
+  $('nextRoom').textContent = lastRoom ? 'Finish ✓' : 'Next room →';
+  // minimap
+  $('miniImg').src='img/plan/floor'+room.floor+'.jpg';
+  const hl=$('miniHl'); const rc=room.rect||[room.pin[0]-9,room.pin[1]-2,18,4];
+  hl.style.left=rc[0]+'%';hl.style.top=rc[1]+'%';hl.style.width=rc[2]+'%';hl.style.height=rc[3]+'%';
+  // preload upcoming
+  const n=nextPos(); if(n){ preload(n[0],n[1]); const n2=(n[1]<ROOMS[n[0]].photos.length-1)?[n[0],n[1]+1]:[n[0]+1,0]; preload(n2[0],n2[1]); }
+  history.replaceState(null,'','#'+room.id+'/'+(p+1));
+  if(playing) schedule();
+}
+function openRoom(r,p){
+  $('viewer').classList.add('open'); document.body.style.overflow='hidden';
+  show(r,p);
+}
+function closeViewer(){
+  stopPlay();
+  $('viewer').classList.remove('open'); document.body.style.overflow='';
+  stage.querySelectorAll('.slide').forEach(o=>o.remove());
+  setFloor(ROOMS[ri].floor);
+  history.replaceState(null,'',location.pathname+location.search);
+}
+function goNext(){ const n=nextPos(); if(n) show(n[0],n[1]); else { stopPlay(); } }
+function goPrev(){ const p=prevPos(); if(p) show(p[0],p[1]); }
+function nextRoom(){
+  if(ri>=ROOMS.length-1){ closeViewer(); return; }
+  show(ri+1,0);
+}
+$('next').onclick=()=>{goNext(); if(playing) schedule();};
+$('prev').onclick=()=>{goPrev(); if(playing) schedule();};
+$('nextRoom').onclick=nextRoom;
+$('back').onclick=closeViewer;
+$('mini').onclick=closeViewer;
+
+/* ---------- autoplay ---------- */
+function schedule(){
+  clearTimeout(timer);
+  timer=setTimeout(()=>{
+    if(!playing) return;
+    const n=nextPos();
+    if(n) show(n[0],n[1]); else stopPlay();
+  }, 5000);
+}
+function startPlay(){ playing=true; $('play').textContent='❚❚'; schedule(); }
+function stopPlay(){ playing=false; clearTimeout(timer); $('play').textContent='▶'; }
+$('play').onclick=()=>{ playing?stopPlay():startPlay(); };
+$('start').onclick=()=>openRoom(0,0);
+$('playAll').onclick=()=>{ openRoom(0,0); startPlay(); };
+
+/* ---------- swipe + keys ---------- */
+let sx=0,sy=0,st=0;
+stage.addEventListener('touchstart',e=>{const t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;st=Date.now();},{passive:true});
+stage.addEventListener('touchend',e=>{
+  const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){ dx<0?$('next').click():$('prev').click(); }
+},{passive:true});
+document.addEventListener('keydown',e=>{
+  if(!$('viewer').classList.contains('open')) return;
+  if(e.key==='ArrowRight') $('next').click();
+  else if(e.key==='ArrowLeft') $('prev').click();
+  else if(e.key==='Escape') closeViewer();
+  else if(e.key===' '){e.preventDefault();$('play').click();}
+});
+
+/* ---------- init ---------- */
+renderPlan(); renderList();
+(function(){
+  const m=location.hash.match(/^#([\w-]+)\/(\d+)$/);
+  if(m){ const i=ROOMS.findIndex(r=>r.id===m[1]); if(i>=0){ floor=ROOMS[i].floor; renderPlan(); openRoom(i,Math.min(ROOMS[i].photos.length,Math.max(1,+m[2]))-1); } }
+})();
+</script>
+</body>
+</html>

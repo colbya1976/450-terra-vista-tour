@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>450 Terra Vista Cir, Montgomery TX · For Lease</title>
-<meta name="description" content="Click-through photo tour of 450 Terra Vista Cir, Montgomery TX. Tap a room on the floor plan.">
-<meta property="og:title" content="450 Terra Vista Cir, Montgomery TX · For Lease">
+<title>450 Terra Vista Cir, Montgomery TX · For Lease · $2,900/mo</title>
+<meta name="description" content="$2,900/mo. 4 bed, 2.5 bath, 2,888 sq ft. Click-through tour of 450 Terra Vista Cir, Montgomery TX: tap a room on the floor plan.">
+<meta property="og:title" content="450 Terra Vista Cir, Montgomery TX · For Lease · $2,900/mo">
+<meta property="og:description" content="$2,900/mo · 4 bed · 2.5 bath · 2,888 sq ft. Tap a room on the floor plan to tour it, with music.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://colbya1976.github.io/450-terra-vista-tour/img/exterior-1.jpg">
-<meta property="og:description" content="Click-through tour: tap a room on the floor plan to see it.">
 <meta name="theme-color" content="#14202e">
 <style>
 :root{--ink:#14202e;--bg:#f4f6f9;--card:#fff;--accent:#1f6fb2;--muted:#5a6b82;--line:#d9e0e8}
@@ -18,6 +18,13 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-
 header{background:var(--ink);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
 header h1{font-size:17px;line-height:1.25;margin:0;font-weight:700}
 header p{margin:3px 0 0;font-size:13px;opacity:.75}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
+.price{font-size:34px;line-height:1;font-weight:800;letter-spacing:-.5px}
+.price small{display:block;font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;opacity:.75;margin-top:4px}
+.price em{font-style:normal;font-size:18px;font-weight:700;opacity:.9}
+.music{appearance:none;border:1px solid #ffffff59;background:#ffffff1f;color:#fff;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.music.attn{background:#fff;color:var(--ink);border-color:#fff;animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 #ffffff66}50%{box-shadow:0 0 0 8px #ffffff1a}}
 main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
 .tabs{display:flex;gap:8px;margin-bottom:12px}
 .tab{flex:1;padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
@@ -49,6 +56,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
 .vbar .t{flex:1;min-width:0}
 .vbar .t b{display:block;font-size:17px;line-height:1.2}
 .vbar .t span{font-size:13px;opacity:.8}
+.vmute{appearance:none;flex:none;width:44px;height:44px;border-radius:22px;border:1px solid #fff6;background:#0007;color:#fff;font-size:20px;cursor:pointer}
 .mini{position:relative;width:64px;flex:none;border:1px solid #fff6;border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;padding:0}
 .mini img{display:block;width:100%;height:auto}
 .mini i{position:absolute;border:2px solid #e0342b;background:rgba(224,52,43,.3);border-radius:2px}
@@ -77,6 +85,10 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
 <header>
   <h1>450 Terra Vista Cir, Montgomery TX · For Lease</h1>
   <p>Tap a room on the floor plan to look around</p>
+  <div class="hero">
+    <div class="price"><em>$</em>2,900<em>/mo</em><small>For rent</small></div>
+    <button class="music attn" id="musicBtn" aria-live="polite">🎵 Tap to start music</button>
+  </div>
 </header>
 <main>
   <div class="tabs" role="tablist">
@@ -96,6 +108,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
 <div id="viewer" role="dialog" aria-modal="true" aria-label="Room photos">
   <div class="vbar">
     <div class="t"><b id="vname"></b><span id="vcount"></span></div>
+    <button class="vmute" id="vmute" aria-label="Mute or unmute music">🔊</button>
     <button class="mini" id="mini" aria-label="Back to floor plan"><img id="miniImg" alt=""><i id="miniHl"></i></button>
   </div>
   <div class="stage" id="stage">
@@ -168,7 +181,7 @@ function prevPos(){
 function show(r,p,instant){
   ri=r; pi=p; const room=ROOMS[r];
   $('vname').textContent = (r+1)+'. '+room.name;
-  $('vcount').textContent = 'Photo '+(p+1)+' of '+room.photos.length;
+  $('vcount').textContent = 'Photo '+(p+1)+' of '+room.photos.length+' · $2,900/mo';
   $('cap').textContent = room.caps[p]||'';
   const dots=$('dots'); dots.innerHTML='';
   if(room.photos.length>1) room.photos.forEach((_,i)=>{const d=document.createElement('i'); if(i===p)d.className='on'; dots.appendChild(d);});
@@ -195,6 +208,7 @@ function show(r,p,instant){
   // preload upcoming
   const n=nextPos(); if(n){ preload(n[0],n[1]); const n2=(n[1]<ROOMS[n[0]].photos.length-1)?[n[0],n[1]+1]:[n[0]+1,0]; preload(n2[0],n2[1]); }
   history.replaceState(null,'','#'+room.id+'/'+(p+1));
+  if(typeof Music!=="undefined"){ Music.setRoom(room.id); const nx=nextPos(); if(nx) Music.preloadRoom(ROOMS[nx[0]].id); }
   if(playing) schedule();
 }
 function openRoom(r,p){
@@ -206,6 +220,7 @@ function closeViewer(){
   $('viewer').classList.remove('open'); document.body.style.overflow='';
   stage.querySelectorAll('.slide').forEach(o=>o.remove());
   setFloor(ROOMS[ri].floor);
+  if(typeof Music!=="undefined") Music.setRoom(null);
   history.replaceState(null,'',location.pathname+location.search);
 }
 function goNext(){ const n=nextPos(); if(n) show(n[0],n[1]); else { stopPlay(); } }
@@ -249,6 +264,94 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='Escape') closeViewer();
   else if(e.key===' '){e.preventDefault();$('play').click();}
 });
+
+
+/* ---------- music ---------- */
+const TRACK_OF = {exterior:'exterior',yard:'exterior',entry:'entry',dining:'entry',living:'living',kitchen:'living',
+  'primary-bed':'primary',bed2:'bedrooms',bed3:'bedrooms',bed4:'bedrooms',closet:'baths',laundry:'baths','half-bath':'baths',
+  'primary-bath':'baths','bath-up':'baths',game:'game'};
+const Music = (function(){
+  const XF = 1.6, VOL = 0.5;
+  let ctx=null, master=null, cur=null, started=false, enabled=true, want='main', justStarted=false;
+  const bufs={}, loading={};
+  function ensure(){
+    if(ctx) return true;
+    const AC = window.AudioContext||window.webkitAudioContext;
+    if(!AC) return false;
+    try{ ctx=new AC(); }catch(e){ return false; }
+    master=ctx.createGain(); master.gain.value=VOL; master.connect(ctx.destination);
+    try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+    return true;
+  }
+  function load(name){
+    if(bufs[name]) return Promise.resolve(bufs[name]);
+    if(loading[name]) return loading[name];
+    loading[name] = fetch('audio/'+name+'.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(ab=>new Promise((res,rej)=>{ ctx.decodeAudioData(ab,res,rej); }))
+      .then(b=>{ bufs[name]=b; return b; })
+      .catch(()=>{ delete loading[name]; return null; });
+    return loading[name];
+  }
+  function play(name){
+    want = name;
+    if(!started||!ctx) return;
+    if(cur && cur.name===name) return;
+    load(name).then(buf=>{
+      if(!buf || want!==name || (cur&&cur.name===name)) return;
+      const g=ctx.createGain(), s=ctx.createBufferSource(), t=ctx.currentTime;
+      s.buffer=buf; s.loop=true; s.connect(g); g.connect(master);
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(1,t+XF);
+      s.start(0);
+      if(cur){
+        const o=cur;
+        o.g.gain.cancelScheduledValues(t); o.g.gain.setValueAtTime(o.g.gain.value,t); o.g.gain.linearRampToValueAtTime(0,t+XF);
+        setTimeout(()=>{ try{o.s.stop();}catch(e){} try{o.s.disconnect();o.g.disconnect();}catch(e){} }, XF*1000+300);
+      }
+      cur={name:name,s:s,g:g};
+    });
+  }
+  function ui(){
+    const b=$('musicBtn'), v=$('vmute');
+    if(!started){ b.textContent='🎵 Tap to start music'; b.classList.add('attn'); v.textContent='🔇'; return; }
+    b.classList.remove('attn');
+    b.textContent = enabled ? '🔊 Music on · tap to mute' : '🔇 Muted · tap for music';
+    v.textContent = enabled ? '🔊' : '🔇';
+  }
+  function fadeMaster(){
+    if(!ctx) return; const t=ctx.currentTime;
+    master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value,t);
+    master.gain.linearRampToValueAtTime(enabled?VOL:0,t+0.35);
+    if(enabled && ctx.state==='suspended') ctx.resume();
+  }
+  function start(){
+    if(started) return;
+    if(!ensure()) return;
+    started=true; enabled=true; justStarted=true; setTimeout(()=>{justStarted=false;},800);
+    try{ ctx.resume(); }catch(e){}
+    ui(); play(want);
+  }
+  function toggle(){
+    if(justStarted) return;
+    if(!started){ start(); return; }
+    enabled=!enabled; fadeMaster(); ui();
+  }
+  function setRoom(id){
+    const name = id ? (TRACK_OF[id]||'main') : 'main';
+    play(name); want=name;
+    // preload the main track and this one
+    if(started){ load(name); }
+  }
+  function preloadRoom(id){ if(started && id) load(TRACK_OF[id]||'main'); }
+  document.addEventListener('visibilitychange',()=>{
+    if(!ctx||!started) return;
+    if(document.hidden) ctx.suspend(); else if(enabled) ctx.resume();
+  });
+  ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{ if(!started) start(); },{capture:true}));
+  $('musicBtn').addEventListener('click',toggle);
+  $('vmute').addEventListener('click',toggle);
+  ui();
+  return {setRoom,preloadRoom,start,toggle,state:()=>({started,enabled,want,cur:cur&&cur.name})};
+})();
 
 /* ---------- init ---------- */
 renderPlan(); renderList();
